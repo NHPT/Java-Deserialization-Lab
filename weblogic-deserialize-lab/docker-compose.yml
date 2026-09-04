@@ -1,0 +1,14 @@
+services:
+  weblogic:
+    # Compose 只负责启动 WebLogic 漏洞环境，攻击代码在独立机器上运行。
+    image: weblogic1213-deserialize-lab
+    build:
+      context: ./lab
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: weblogic1213-deserialize-lab
+    ports:
+      - "7001:7001"
+      - "8453:8453"
+      - "5556:5556"
+    restart: unless-stopped
